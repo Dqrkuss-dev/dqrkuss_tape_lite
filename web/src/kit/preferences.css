@@ -1,0 +1,12 @@
+/* Shared accents only. Notification density never affects application layout. */
+:root{--core-accent:#e2b84f;--core-bright:#f0d27c;--core-rgb:226,184,79;--core-dark:#7e5d17}
+:root[data-core-theme="blue"]{--core-accent:#55b8ff;--core-bright:#9dceff;--core-rgb:85,184,255;--core-dark:#17648e}
+:root[data-core-theme="crimson"]{--core-accent:#ef5269;--core-bright:#ff9aa4;--core-rgb:239,82,105;--core-dark:#842437}
+:root[data-core-theme="emerald"]{--core-accent:#46d39a;--core-bright:#91e8c2;--core-rgb:70,211,154;--core-dark:#197653}
+:root[data-core-theme="violet"]{--core-accent:#aa7cf2;--core-bright:#c8b5ff;--core-rgb:170,124,242;--core-dark:#60409b}
+:root[data-core-theme],:root[data-core-theme] .nui-root,:root[data-core-theme] .stage{
+  --accent:var(--core-accent);--gold:var(--core-accent);
+  --accent-bright:var(--core-bright);--accent-strong:var(--core-bright);
+  --accent-soft:rgba(var(--core-rgb),.16);--accent-line:rgba(var(--core-rgb),.56);
+  --accent-border:rgba(var(--core-rgb),.4);--accent-dark:var(--core-dark);--accent-2:var(--core-dark);
+}

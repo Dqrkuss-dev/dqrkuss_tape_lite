@@ -1,0 +1,140 @@
+/* dScripts "sleek" player UI kit (owner pick 2026-10-30, style A). Shared kit: copy this file unchanged into a
+   product as web/src/kit/sleek.css and import it after preferences.css (edit this file, never a copy).
+   Look: a modern app panel. Soft rounded card, grouped rows, iOS-style switches, system font (Segoe UI / Arial), accent = player theme.
+   Rules and examples: docs/UI_STYLE.md. FiveM CEF: no backdrop-filter, no color-mix(). */
+
+.sk {
+  --sk-accent: var(--core-accent, #e2b84f);
+  --sk-rgb: var(--core-rgb, 226, 184, 79);
+  --sk-on-accent: #0b0d10;
+  --sk-ink: #eef1f5;
+  --sk-mute: #8a93a0;
+  --sk-faint: #5f6772;
+  --sk-card: rgba(16, 18, 23, 0.94);
+  --sk-group: rgba(255, 255, 255, 0.035);
+  --sk-hover: rgba(255, 255, 255, 0.06);
+  --sk-line: rgba(255, 255, 255, 0.06);
+  --sk-field: #22262d;
+  --sk-ok: #3ddc97;
+  --sk-bad: #ff5d6c;
+  --sk-warn: #f5b041;
+  --sk-r-card: 20px;
+  --sk-r-group: 14px;
+  --sk-r-ctl: 12px;
+  --sk-scale: 1;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-size: 15px;
+  color: var(--sk-ink);
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+  user-select: none;
+}
+.sk *, .sk *::before, .sk *::after { box-sizing: border-box; }
+:where(.sk) button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; text-align: inherit; }
+:where(.sk) button:disabled { cursor: default; opacity: 0.4; }
+
+/* Card: the one panel. Width is the product's choice (420-520 for settings, wider for data screens). */
+.sk-card {
+  background: var(--sk-card);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--sk-r-card);
+  padding: 22px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  animation: sk-in 0.18s ease-out;
+}
+@keyframes sk-in { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: none; } }
+
+/* Header: icon tile, title + one useful line, close. */
+.sk-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+.sk-icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0;
+  background: rgba(var(--sk-rgb), 0.14); color: var(--sk-accent); }
+.sk-icon svg { width: 22px; height: 22px; }
+.sk-title { flex: 1; min-width: 0; font-weight: 600; font-size: 19px; letter-spacing: -0.2px; line-height: 1.2; }
+.sk-title small { display: block; font-weight: 400; font-size: 13px; color: var(--sk-mute); margin-top: 2px; letter-spacing: 0; }
+.sk-close { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: var(--sk-hover); color: #9aa3ad;
+  transition: background 0.12s, color 0.12s; }
+.sk-close:hover { background: rgba(255, 255, 255, 0.1); color: var(--sk-ink); }
+.sk-close svg { width: 16px; height: 16px; }
+
+/* Section label above a group. Sentence case, small, muted. */
+.sk-label { font-weight: 600; font-size: 12px; color: #7d8692; margin: 4px 4px 8px; }
+
+/* Group of rows (iOS settings style). */
+.sk-group { background: var(--sk-group); border-radius: var(--sk-r-group); margin-bottom: 14px; overflow: hidden; }
+.sk-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 52px; padding: 12px 16px; }
+.sk-row + .sk-row { border-top: 1px solid var(--sk-line); }
+.sk-row-text { min-width: 0; }
+.sk-row-text span { display: block; color: var(--sk-mute); font-size: 13px; margin-top: 2px; }
+.sk-row.dim { opacity: 0.45; pointer-events: none; }
+button.sk-row { width: 100%; transition: background 0.12s; }
+button.sk-row:hover { background: var(--sk-hover); }
+
+/* Switch. <button class="sk-switch on" role="switch" aria-checked="true"> */
+.sk-switch { width: 46px; height: 28px; border-radius: 14px; background: #2a2f37; position: relative; flex-shrink: 0; transition: background 0.16s; }
+.sk-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4); transition: left 0.16s ease; }
+.sk-switch.on { background: var(--sk-accent); }
+.sk-switch.on::after { left: 21px; }
+
+/* Picture options (style pickers, modes). Grid sets the column count. */
+.sk-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+.sk-option { background: var(--sk-group); border-radius: var(--sk-r-group); padding: 16px 8px 12px; text-align: center; font-size: 13px; color: #aab2bc;
+  border: 1.5px solid transparent; display: flex; flex-direction: column; align-items: center; gap: 10px; transition: background 0.12s, border-color 0.12s; }
+.sk-option:hover { background: var(--sk-hover); }
+.sk-option.on { border-color: var(--sk-accent); background: rgba(var(--sk-rgb), 0.08); color: var(--sk-ink); }
+.sk-option b { font-weight: 600; font-size: 14px; color: var(--sk-ink); }
+
+/* Segmented control (tabs, 2-4 short choices). */
+.sk-seg { display: flex; background: var(--sk-field); border-radius: var(--sk-r-ctl); padding: 3px; gap: 2px; }
+.sk-seg button { flex: 1; height: 34px; border-radius: 9px; font-weight: 600; font-size: 13px; color: var(--sk-mute); text-align: center;
+  padding: 0 12px; display: flex; align-items: center; justify-content: center; gap: 6px; transition: background 0.12s, color 0.12s; }
+.sk-seg button:hover { color: var(--sk-ink); }
+.sk-seg button.on { background: rgba(255, 255, 255, 0.1); color: var(--sk-ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35); }
+.sk-seg svg { width: 16px; height: 16px; }
+
+/* Stepper: [- value +]. */
+.sk-step { display: flex; align-items: center; gap: 4px; background: var(--sk-field); border-radius: 10px; padding: 3px; flex-shrink: 0; }
+.sk-step button { width: 30px; height: 28px; display: grid; place-items: center; border-radius: 8px; color: #cfd5dc; font-size: 18px; line-height: 1;
+  transition: background 0.12s; }
+.sk-step button:hover:not(:disabled) { background: rgba(255, 255, 255, 0.08); }
+.sk-step output { min-width: 58px; text-align: center; font-weight: 600; }
+.sk-step output small { color: var(--sk-mute); font-weight: 400; margin-left: 2px; }
+
+/* Text field. */
+.sk-input { height: 44px; width: 100%; background: var(--sk-field); border: 1.5px solid transparent; border-radius: var(--sk-r-ctl); padding: 0 14px;
+  color: var(--sk-ink); font: inherit; outline: none; transition: border-color 0.12s; }
+.sk-input:focus { border-color: rgba(var(--sk-rgb), 0.7); }
+.sk-input::placeholder { color: var(--sk-faint); }
+
+/* Buttons. */
+.sk-actions { display: flex; gap: 10px; margin-top: 6px; }
+.sk-btn { flex: 1; height: 46px; border-radius: var(--sk-r-ctl); display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 600; font-size: 15px; background: var(--sk-hover); transition: background 0.12s, filter 0.12s; }
+.sk-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.1); }
+.sk-btn.primary { background: var(--sk-accent); color: var(--sk-on-accent); }
+.sk-btn.primary:hover:not(:disabled) { background: var(--sk-accent); filter: brightness(1.08); }
+.sk-btn.danger { background: rgba(255, 93, 108, 0.14); color: var(--sk-bad); }
+.sk-btn svg { width: 18px; height: 18px; }
+
+/* Small status pieces. */
+.sk-chip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 8px; background: var(--sk-hover);
+  font-size: 13px; font-weight: 600; color: #cfd5dc; }
+.sk-chip.accent { background: rgba(var(--sk-rgb), 0.14); color: var(--sk-accent); }
+.sk-chip.ok { background: rgba(61, 220, 151, 0.14); color: var(--sk-ok); }
+.sk-chip.bad { background: rgba(255, 93, 108, 0.14); color: var(--sk-bad); }
+.sk-note { font-size: 13px; color: var(--sk-mute); line-height: 1.45; }
+.sk-big { font-weight: 600; font-size: 34px; letter-spacing: -1px; line-height: 1; }
+.sk-kbd { display: inline-grid; place-items: center; min-width: 26px; height: 24px; padding: 0 7px; border-radius: 6px; background: var(--sk-field);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.35); font-family: inherit; font-size: 12px; font-weight: 600; color: #cfd5dc; }
+
+/* HUD readouts (live info while driving or aiming): no card. Text on the scene with a soft shadow. */
+.sk-hud { font-family: 'Segoe UI', Arial, sans-serif; color: #fff; font-weight: 600; font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7), 0 0 12px rgba(0, 0, 0, 0.35); }
+.sk-hud small { font-weight: 500; font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+.sk-hud-pill { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; border-radius: 16px;
+  background: rgba(12, 14, 18, 0.72); font-size: 14px; text-shadow: none; }
+
+/* Scrollable body inside a card. */
+.sk-scroll { overflow-y: auto; scrollbar-width: thin; }
+.sk-scroll::-webkit-scrollbar { width: 6px; }
+.sk-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 3px; }

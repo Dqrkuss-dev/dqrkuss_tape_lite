@@ -1,0 +1,61 @@
+/* Tape screens in the "sleek app" look (kit/sleek.css). This file only places and sizes things: colours, radii and
+   fonts come from the kit. FiveM CEF: no backdrop-filter, no color-mix, no zoom, no translate centring, whole pixels,
+   and everything fades in (no moving text, which turns blurry). */
+html, body, #root { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+.tp-root { position: absolute; inset: 0; pointer-events: none; }
+
+/* Fade only: the kit card rises in with a transform, which leaves CEF text soft. */
+@keyframes tp-fade { from { opacity: 0; } to { opacity: 1; } }
+.tp-card, .tp-toast, .tp-hint, .tp-prompt { animation: tp-fade 0.18s ease-out; }
+
+/* Style picker: centred card, scaled with the player's /ui size. */
+.tp-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.tp-card {
+  --scale: 1;
+  width: 520px; pointer-events: auto;
+  transform: scale(var(--scale)); transform-origin: center center;
+}
+.tp-options { grid-template-columns: repeat(2, 1fr); margin-bottom: 0; }
+.tp-option { align-items: stretch; padding: 12px; text-align: left; }
+.tp-swatch {
+  display: block; height: 28px; border-radius: 8px; background-color: var(--sk-field);
+  background-repeat: repeat-x; background-size: auto 100%; background-position: left center;
+}
+.tp-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 20px; }
+.tp-name .tp-ico { width: 18px !important; height: 18px !important; flex: none; }
+.sk-close .tp-ico { width: 18px !important; height: 18px !important; }
+
+/* Placing hint and remove prompt: bottom centre, text on the scene, never take input. */
+.tp-bottom { position: absolute; left: 0; right: 0; bottom: 64px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.tp-hint { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.tp-hint-top { display: flex; align-items: center; gap: 8px; }
+.tp-hint-top small { margin-right: 4px; }
+.tp-pill .tp-ico, .tp-prompt-icon .tp-ico { width: 18px !important; height: 18px !important; flex: none; }
+.tp-pill.bad, .tp-status.bad { color: var(--sk-bad); }
+.tp-status { font-size: 16px; }
+.tp-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.tp-key { height: 30px; padding: 0 10px 0 4px; font-size: 13px; font-weight: 500; }
+.tp-key .sk-kbd { height: 22px; }
+.tp-key.off { opacity: 0.45; }
+
+.tp-prompt { position: relative; overflow: hidden; height: 38px; padding: 0 14px 0 6px; border-radius: 19px; }
+.tp-prompt-icon { display: flex; }
+.tp-prompt-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--sk-hover); }
+.tp-prompt-bar i { display: block; height: 100%; background: var(--sk-accent); }
+
+/* Own popups (only when the server has no notifications): top right. */
+.tp-toasts { position: absolute; top: 24px; right: 24px; width: 360px; display: flex; flex-direction: column; gap: 10px; }
+.tp-toast { display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: var(--sk-r-group); transition: opacity 0.3s; }
+.tp-toast.out { opacity: 0; }
+.tp-toast-icon { display: flex; flex: none; color: var(--sk-accent); }
+.tp-toast-icon .tp-ico { width: 24px !important; height: 24px !important; }
+.tp-toast-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tp-toast-text b { font-weight: 600; font-size: 14px; }
+.tp-toast-text .sk-note { color: var(--sk-ink); font-size: 14px; }
+.tp-toast.success .tp-toast-icon { color: var(--sk-ok); }
+.tp-toast.warning .tp-toast-icon { color: var(--sk-warn); }
+.tp-toast.error .tp-toast-icon { color: var(--sk-bad); }
+
+/* Owner 2026-11-21: no rounded corners anywhere on the tape screens (square cards, rows, pills, keys, swatches). */
+.tp-root, .tp-root * { border-radius: 0 !important; }
+.tp-head-icon { background: transparent !important; }
